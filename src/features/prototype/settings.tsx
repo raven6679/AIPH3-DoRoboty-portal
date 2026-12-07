@@ -134,9 +134,17 @@ export function PrivacyPage() {
           ani poufnych informacji.
         </p>
         <p>
-          Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki. Aplikacja nie wysyła
-          ich do bazy, dostawcy AI ani systemu analitycznego. Plik eksportu zawiera cały lokalny
-          scenariusz, w tym notatki.
+          Profile, aplikacje i ustawienia pozostają w pamięci tej przeglądarki; nie są wysyłane do
+          bazy ani dostawcy AI. Jeśli w tej wersji skonfigurowano PostHog, przeglądarka wysyła do
+          wybranego projektu zdarzenia odsłon i automatycznie rejestrowane interakcje.
+        </p>
+        <p>
+          Dodatkowe zdarzenia prototypu dotyczą zapisu i usunięcia oferty z zapisanych, zapisu i
+          wysłania szkicu aplikacji oraz zmiany etapu rekrutacji. Zawierają identyfikator oferty lub
+          dozwolone wartości etapów, ale nie zawierają odpowiedzi, CV, notatek, nazw ani
+          identyfikatorów person. Nie jest to rzeczywiste konto ani pomiar skuteczności rekrutacji.
+          Używaj wyłącznie danych syntetycznych. Plik eksportu zawiera cały lokalny scenariusz, w
+          tym notatki.
         </p>
         <p>
           Możesz usunąć zmiany przyciskiem „Resetuj scenariusz” w ustawieniach lub wyczyścić dane

@@ -23,6 +23,7 @@ import {
 import type { JobWithCompany } from "@/features/jobs/types";
 import { usePrototype } from "./store";
 import { currentPerson, publishedJobs } from "./model";
+import { capturePrototypeEvent } from "./analytics";
 import { NotFound } from "./shell";
 import { cn } from "@/lib/utils";
 
@@ -429,7 +430,14 @@ export function JobPage() {
                     variant="outline"
                     aria-label="Zapisz ofertę"
                     aria-pressed={saved}
-                    onClick={() => run({ type: "toggle_saved", jobId: job.id })}
+                    onClick={async () => {
+                      if (await run({ type: "toggle_saved", jobId: job.id })) {
+                        capturePrototypeEvent(
+                          saved ? "prototype_job_unsaved" : "prototype_job_saved",
+                          { job_id: job.id },
+                        );
+                      }
+                    }}
                   >
                     <Bookmark className={cn(saved && "fill-current")} />
                     Zapisz ofertę

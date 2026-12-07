@@ -13,8 +13,10 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "npm run preview -- --port 3106",
+    command:
+      "npm run build -- --outDir node_modules/.cache/playwright-dist && npm run preview -- --port 3106 --outDir node_modules/.cache/playwright-dist",
     url: "http://127.0.0.1:3106",
     reuseExistingServer: false,
+    env: { VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: "" },
   },
 });

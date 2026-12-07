@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ApplicationRecord } from "./application-record";
 import { ApplicationTaskDemo } from "./application-task-demo";
 import { nextStages, stageLabels, type Application } from "./model";
+import { capturePrototypeEvent } from "./analytics";
 import { usePrototype } from "./store";
 import caseForge from "./data/case-forge.json" with { type: "json" };
 
@@ -62,6 +63,10 @@ export function RecruitingApplication({ application }: { application: Applicatio
                       if (
                         await run({ type: "stage", applicationId: application.id, stage, note })
                       ) {
+                        capturePrototypeEvent("prototype_application_stage_changed", {
+                          from_stage: application.stage,
+                          to_stage: stage,
+                        });
                         setNote("");
                         setAnnouncement(`Zapisano etap: ${stageLabels[stage]}.`);
                         pendingFocus.current = true;

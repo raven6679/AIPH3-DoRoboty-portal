@@ -11,6 +11,7 @@ import { JobCard } from "@/features/jobs/job-card";
 import { ApplicationOfferPreview } from "@/features/jobs/application-offer-preview";
 import { usePrototype } from "./store";
 import { currentPerson, publishedJobs, stageLabels, MIN_APPLICATION_ANSWER_LENGTH } from "./model";
+import { capturePrototypeEvent } from "./analytics";
 import { PageTitle, Empty, NotFound, Notice } from "./shell";
 import { CvAttachment } from "./cv-attachment";
 import { MatchScore } from "./match-score";
@@ -257,9 +258,8 @@ export function ApplyPage() {
   const answerInvalid = attempted && answerLength < MIN_APPLICATION_ANSWER_LENGTH;
   const consentInvalid = attempted && !consent;
   if (!job) return <NotFound />;
-  const existing = state.applications.find(
-    (x) => x.jobId === job.id && x.candidateId === person.id,
-  );
+  const jobId = job.id;
+  const existing = state.applications.find((x) => x.jobId === jobId && x.candidateId === person.id);
   if (existing && !submitted)
     return (
       <section className="prototype-section">
@@ -282,7 +282,8 @@ export function ApplyPage() {
       return;
     }
     submittedOnce.current = true;
-    if (await run({ type: "submit", jobId: job!.id, notes, generated, answer, consent })) {
+    if (await run({ type: "submit", jobId, notes, generated, answer, consent })) {
+      capturePrototypeEvent("prototype_application_submitted", { job_id: jobId });
       setSubmitted(true);
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const rect = sendButton.current?.getBoundingClientRect();
@@ -387,8 +388,12 @@ export function ApplyPage() {
                 disabled={submitted}
                 variant="outline"
                 onClick={async () => {
-                  if (await run({ type: "draft", jobId: job.id, notes, generated, answer }))
+                  if (await run({ type: "draft", jobId: job.id, notes, generated, answer })) {
+                    capturePrototypeEvent("prototype_application_draft_saved", {
+                      job_id: job.id,
+                    });
                     setMessage("Szkic został zapisany.");
+                  }
                 }}
               >
                 Zapisz szkic
