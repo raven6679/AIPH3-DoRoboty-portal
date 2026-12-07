@@ -1,19 +1,19 @@
-# DoRoboty.ai — AIPH3 prototype
+# DoRoboty.ai - AIPH3 prototype
 
-A frontend-only job marketplace for participants to extend and test. Built with React, TypeScript and Vite, using Base UI components. The required visual direction for new and changed screens is the accepted Poster People design system.
+A frontend-only job marketplace for participants to extend and test. Built with React, TypeScript and Vite, using Base UI components. Its active visual direction is the restrained Chinese-inspired system documented in [CHINESE-INSPIRED.md](docs/design-system/CHINESE-INSPIRED.md).
 
-## Design system — start here for UI work
+## Design system
 
-Read [project integration instructions](docs/design-system/README.md), [host implementation rules](docs/design-system/IMPLEMENTATION.md) and [application acceptance checklist](docs/design-system/VERIFICATION.md), then [design.md](docs/design-system/agent-kit/design.md), [component API](docs/design-system/agent-kit/components/API.md) and the relevant [human documentation](docs/design-system/agent-kit/reference/index.html). The complete 67-file kit is stored under docs/design-system/agent-kit, including reusable CSS/JS, component states, listing/offer examples, screenshots, Geist Serif with license and illustration. No other chat or global skill is required.
+Before UI work, read the [active design system](docs/design-system/CHINESE-INSPIRED.md), [integration guide](docs/design-system/README.md), [implementation map](docs/design-system/IMPLEMENTATION.md) and [verification checklist](docs/design-system/VERIFICATION.md). The design uses local Inria Serif, Ubuntu and a small Noto Serif SC watermark subset. It makes no external font requests at runtime.
 
 ```sh
 npm run design-system:check
 npm run design-system:dev
 ```
 
-With Node 24, the first command verifies the preserved kit and examples; the second serves a separate local preview at http://127.0.0.1:8952/. No kit installation is needed. The main app uses port 3001 as below.
+These commands verify and preview the preserved Poster People kit as a historical comparison only. It is not the active product design system. No kit installation is needed. The main app uses port 3001 as below.
 
-Build UI from this system, adapting its anatomy and visual roles into the existing React/Base UI components and host tokens. Preserve application behavior and hash routing; do not replace product state with the standalone demo fixtures/controllers. The application has a host adaptation. For every UI task, compare the affected anatomy, type roles, state and keyboard behavior with the reference; passing kit checks alone does not establish visual acceptance. See the integration guide for exact reading order, assets, React mapping, responsive rules and verification. AGENTS.md and CLAUDE.md enforce the same direction.
+Apply the active system across public and workspace routes with existing React/Base UI components and host tokens. Preserve application behavior, hash routing and product data. Do not mount the historical kit's standalone demo fixtures or controllers. Passing its integrity check does not verify the running application.
 
 ## Run
 

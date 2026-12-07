@@ -46,6 +46,7 @@ const entries = [
   "scripts/package-participant.mjs",
   "scripts/verify-participant.mjs",
   "docs/architecture.md",
+  "docs/RECOVERY.md",
   "docs/design-system",
   "docs/PARTICIPANT_GUIDE.md",
   "docs/SECURITY.md",
@@ -75,5 +76,5 @@ fs.writeFileSync(
 );
 verifyPacket(target, { pristine: true });
 console.log(
-  `Baseline participant source package created at ${target}. Git history and instructor materials excluded.`,
+  `Baseline participant source package created at ${target}. Git history and docs/source excluded.`,
 );

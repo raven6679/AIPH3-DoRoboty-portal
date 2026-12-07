@@ -1,0 +1,18 @@
+{
+  "jobId": "20000000-0000-4000-8000-000000000001",
+  "companyId": "10000000-0000-4000-8000-000000000001",
+  "applicationId": "application-case-forge-natalia",
+  "candidate": {
+    "id": "candidate-natalia",
+    "role": "candidate",
+    "name": "Natalia Wójcik",
+    "headline": "Product Manager · narzędzia dla zespołów operacyjnych",
+    "bio": "Fikcyjna persona Case Forge. Projektuję narzędzia wspierające codzienną pracę zespołów operacyjnych, od rozpoznania problemu po sprawdzenie efektu pilota.",
+    "location": "Wrocław",
+    "cv": "Natalia Wójcik - Product Manager\nCV demonstracyjne. Osoba, pracodawcy i przebieg kariery są fikcyjne.\n\n2022-2026: Product Manager, Opero Tools (firma fikcyjna).\nRozwój wewnętrznych narzędzi do zgłoszeń i rozliczeń. Obserwacja pracy użytkowników, mapowanie wyjątków, definiowanie zakresu pilotów i współpraca z zespołem inżynierskim. Projektowanie kontroli kompletności formularzy i planowanie pomiarów obejmujących obsługę oraz poprawki.\n\n2019-2022: Business Analyst, Pracownia Procesów (firma fikcyjna).\nAnaliza obiegu dokumentów, rozmowy z zespołami operacyjnymi i finansami, specyfikacja reguł walidacji oraz testy akceptacyjne.\n\nUmiejętności: discovery, mapowanie procesów, arkusze kalkulacyjne, podstawy SQL, prototypowanie formularzy, eksperymenty produktowe, współpraca z finansami i inżynierami.\n\nPodejście do AI: porównanie z prostszą metodą, ocena ograniczeń, ręczna weryfikacja wyników. CV nie stanowi dowodu skuteczności rozwiązania z zadania.",
+    "exampleScore": 72,
+    "exampleSummary": "Fikcyjna kandydatka Case Forge. Doświadczenie w narzędziach operacyjnych, analizie wyjątków i sprawdzaniu efektów pilotów. Match Score jest przygotowaną wartością, nie oceną odpowiedzi."
+  },
+  "answer": "Odpowiedź demonstracyjna, nie prawdziwa aplikacja.\n\nWstępnie wybieram rozliczanie wydatków pracowniczych. Pilot ograniczyłabym do jednej kategorii wydatków i sprawdzania kompletności zgłoszenia przed wysłaniem do finansów, bez automatycznego zatwierdzania ani wypłaty. Główna miara: łączny czas pracy człowieka na zamknięte rozliczenie, wraz z weryfikacją i poprawkami. Wybór wymaga sprawdzenia przyczyn poprawek i kosztu ich obsługi.",
+  "marekResult": "Wstępnie wybieram wprowadzanie faktur dostawców. Pilot ograniczyłbym do jednego powtarzalnego formatu dokumentu, z zatwierdzaniem przez człowieka i bez automatycznych płatności. Główna miara: łączny czas pracy człowieka na fakturę, wraz z weryfikacją i poprawkami. Wybór wymaga sprawdzenia przykładów dokumentów i kosztu błędów."
+}

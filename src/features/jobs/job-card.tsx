@@ -2,22 +2,42 @@ import { Link } from "react-router";
 import { ArrowUpRight, Bookmark, MapPin, Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePrototype } from "@/features/prototype/store";
-import type { JobWithCompany } from "./types";
+import type { JobCategory, JobWithCompany } from "./types";
 import { categoryLabels, functionLabels, remoteLabels, seniorityLabels } from "./presentation";
 import { CompanyLogo } from "./company-logo";
 import { SalaryFact } from "./salary-fact";
-export function JobCard({ job, saved }: { job: JobWithCompany; saved?: boolean }) {
+
+const categoryWatermarks: Record<JobCategory, readonly [string, string]> = {
+  build: ["建", "构"],
+  apply: ["用", "行"],
+  lead: ["领", "策"],
+};
+
+export function JobCard({
+  job,
+  saved,
+  watermarkIndex = 0,
+}: {
+  job: JobWithCompany;
+  saved?: boolean;
+  watermarkIndex?: number;
+}) {
   const { run } = usePrototype();
+  const watermark = categoryWatermarks[job.category][watermarkIndex % 2];
   return (
     <article className="pp-job-card">
+      <div className="pp-job-eave">
+        <span className="pp-job-eave-label">{categoryLabels[job.category]}</span>
+      </div>
+      <span className="pp-job-watermark" aria-hidden="true">
+        {watermark}
+      </span>
       <CompanyLogo company={job.company} />
       <div className="pp-job-main">
         <div className="pp-job-topline">
           <Link className="pp-job-company" to={`/firmy/${job.company.slug}`}>
             {job.company.name}
           </Link>
-          <span className="pp-separator">/</span>
-          <span className="pp-job-category">{categoryLabels[job.category]}</span>
         </div>
         <h3 className="pp-job-title">
           <Link to={`/oferty/${job.slug}`}>{job.title}</Link>

@@ -1,6 +1,14 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { initialState, transition, type Action, type State } from "./model";
-import { parseState, readState, saveState, type StoragePort } from "./storage";
+import {
+  prepareState,
+  prepareScenario,
+  readState,
+  saveState,
+  serializeState,
+  STORAGE_KEY,
+  type StoragePort,
+} from "./storage";
 function browserStorage(): StoragePort | null {
   try {
     return window.localStorage;
@@ -14,24 +22,89 @@ function useStore() {
   const [issue, setIssue] = useState(loaded.issue);
   const [error, setError] = useState("");
   const [blocked, setBlocked] = useState(loaded.blocked);
+  const [recovery, setRecovery] = useState<State | null>(null);
   const latest = useRef(state);
-  function commit(next: State, replace = false) {
+  const expected = useRef(loaded.raw);
+  const blockedRef = useRef(loaded.blocked);
+  const conflict = useRef(false);
+  const recoveryRef = useRef<State | null>(null);
+  function applyInMemory(next: State) {
     latest.current = next;
     setState(next);
-    setError("");
-    if (blocked && !replace) return;
-    try {
-      saveState(browserStorage(), next);
-      setIssue("");
-      if (replace) setBlocked(false);
-    } catch (e) {
-      setIssue((e as Error).message);
-    }
   }
-  function run(action: Action) {
-    try {
-      commit(transition(latest.current, action));
+  async function commit(makeNext: () => State, replace = false): Promise<boolean> {
+    const storage = browserStorage();
+    const save = () => {
+      const prepared = prepareScenario(makeNext());
+      const next = prepared.state;
+      setError("");
+      if (conflict.current) {
+        if (!replace) {
+          recoveryRef.current = next;
+          setRecovery(next);
+        }
+        setIssue(
+          replace
+            ? "Import lub reset nie został wykonany, bo scenariusz zmienił się w innej karcie. Przed odświeżeniem wyeksportuj niezapisane zmiany, jeśli są dostępne."
+            : "Zmiany z tej karty nie są zapisywane. Wyeksportuj niezapisane zmiany w ustawieniach, a następnie odśwież stronę.",
+        );
+        return false;
+      }
+      if (blockedRef.current && !replace) {
+        applyInMemory(next);
+        return true;
+      }
+      let raw: string | null;
+      try {
+        raw = storage!.getItem(STORAGE_KEY);
+      } catch {
+        applyInMemory(next);
+        setIssue("Nie udało się odczytać zapisu. Wyeksportuj zmiany przed zamknięciem strony.");
+        return true;
+      }
+      if (raw !== expected.current) {
+        conflict.current = true;
+        if (!replace) {
+          recoveryRef.current = next;
+          setRecovery(next);
+        }
+        setIssue(
+          replace
+            ? "Inna karta zmieniła scenariusz. Import lub reset nie został wykonany. Odśwież stronę przed ponowną próbą."
+            : "Inna karta zmieniła scenariusz. Nie nadpisano jej zmian. Wyeksportuj niezapisane zmiany w ustawieniach, a następnie odśwież stronę.",
+        );
+        return false;
+      }
+      try {
+        saveState(storage, next);
+        expected.current = serializeState(next);
+        applyInMemory(next);
+        setIssue(prepared.issue);
+        if (replace) {
+          blockedRef.current = false;
+          setBlocked(false);
+        }
+      } catch (e) {
+        applyInMemory(next);
+        setIssue(e instanceof Error ? e.message : "Nie udało się zapisać zmian.");
+      }
       return true;
+    };
+    if (!storage || !navigator.locks) {
+      const prepared = prepareScenario(makeNext());
+      applyInMemory(prepared.state);
+      setIssue(
+        [
+          "Bezpieczny zapis w przeglądarce jest niedostępny. Wyeksportuj zmiany przed zamknięciem strony.",
+          prepared.issue,
+        ]
+          .filter(Boolean)
+          .join(" "),
+      );
+      return true;
+    }
+    try {
+      return await navigator.locks.request(STORAGE_KEY, save);
     } catch (e) {
       setError(
         e instanceof Error && e.name !== "ZodError"
@@ -41,11 +114,22 @@ function useStore() {
       return false;
     }
   }
-  function importState(raw: string) {
+  async function run(action: Action) {
     try {
-      const next = parseState(raw);
-      commit(next, true);
-      return true;
+      return await commit(() => transition(recoveryRef.current ?? latest.current, action));
+    } catch (e) {
+      setError(
+        e instanceof Error && e.name !== "ZodError"
+          ? e.message
+          : "Sprawdź poprawność i długość wprowadzonych danych.",
+      );
+      return false;
+    }
+  }
+  async function importState(raw: string) {
+    try {
+      const prepared = prepareState(raw);
+      return await commit(() => prepared.state, true);
     } catch (e) {
       setError((e as Error).message);
       return false;
@@ -60,10 +144,11 @@ function useStore() {
     error,
     blocked,
     original: loaded.original,
+    recovery,
     run,
     importState,
     clearError: () => setError(""),
-    reset: () => commit(initialState(), true),
+    reset: () => commit(initialState, true),
   };
 }
 type Store = ReturnType<typeof useStore>;

@@ -22,20 +22,20 @@ Read BRIEF.md, docs/case/CASE_PROTOCOL.md, TODO.md and relevant FEATURES.md entr
 
 FEATURES.md describes current behavior, not a roadmap. Update it in the same change/commit for added, changed, removed or simulated flows. Preserve stable IDs, route/role/data boundaries and source/test references. Do not equate source coverage with an executed test or deployment. For changes without behavioral impact, record that the register was reviewed and did not need updating.
 
-## Required design system
+## Active design system
 
-For every new or changed screen, use [Poster People project instructions](docs/design-system/README.md). Read that guide, [design.md](docs/design-system/agent-kit/design.md), [component API](docs/design-system/agent-kit/components/API.md), and the relevant [human reference](docs/design-system/agent-kit/reference/components.md) before choosing styles or layout. Read the [host implementation rules](docs/design-system/IMPLEMENTATION.md) and [application acceptance checklist](docs/design-system/VERIFICATION.md) as required companions. [GUI.md](GUI.md) is the short entry point. This is the required visual direction; the previous theme guidance has been removed.
+For every new or changed screen, use the active [Chinese-inspired design system](docs/design-system/CHINESE-INSPIRED.md), its [integration guide](docs/design-system/README.md), [implementation map](docs/design-system/IMPLEMENTATION.md) and [acceptance checklist](docs/design-system/VERIFICATION.md). [GUI.md](GUI.md) is the short entry point. Use variant 03, "Krata okienna, okap i pieczęć", from the local visual study. The preserved Poster People kit is historical reference only.
 
-Use the complete local kit in docs/design-system/agent-kit as the source for typography, colors, radii, anatomy, responsive composition and states. Adapt it to this project's React/TypeScript/Vite and existing Base UI primitives. Keep the `render` API, hash routes, domain data and persistent local flows. Do not import the example controllers, fixtures, body reset or string renderer into product React code. Current application styles are implementation to adapt within the active task scope, not another approved visual target. Installing documentation does not itself convert the running UI.
+Use Inria Serif for display headings and job titles, Ubuntu for all other interface text, and the local Noto Serif SC subset only for decorative Han watermarks. Map the warm paper, light surface, ink, red and gold roles through host tokens. Keep lattice in broad orientation banners, never filters. Repeated job cards use an eave and a single category-based watermark in the light body.
 
-Run `npm run design-system:dev` for the reference catalog/listing/offer (port 8952) and `npm run design-system:check` for integrity and example checks. No extra package installation is needed for the kit. Use local bundled Geist Serif/illustration assets; no remote runtime dependencies. Keep the kit immutable and implement product changes in src/ and the host token layer. Follow the guide's desktop/mobile, long-content, keyboard/state and integration checks; the reference's verification report does not verify a new screen.
+Apply the system to existing React features, Base UI `render` components and host tokens. Preserve hash routing, domain data and persistent local flows. Keep the historical `docs/design-system/agent-kit` immutable. Validate actual application screens at desktop/mobile widths and with keyboard/state checks. The historical kit integrity check does not verify the running application.
 
 ## Standards
 
 - Code, comments and authored engineering documentation are English; end-user UI and canonical AIPH source wording are Polish.
 - Use npm, Node.js 24 and package-lock.json. No second package manager.
 - Features belong in src/features; src/components/ui contains shared Base UI primitives.
-- For UI changes follow GUI.md and docs/design-system/README.md; use the accepted Poster People design system with the existing Base UI components and render composition API. Do not restore the removed theme guides or require global design skills.
+- For UI changes follow GUI.md and docs/design-system/CHINESE-INSPIRED.md; use the active system with existing Base UI components and render composition API.
 - Use React Router hash routes.
 - Never log private free text or introduce secrets into the frontend.
 

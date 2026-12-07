@@ -1,6 +1,7 @@
 import { z } from "zod";
 import marketplace from "./data/marketplace.json" with { type: "json" };
 import people from "./data/people.json" with { type: "json" };
+import caseForge from "./data/case-forge.json" with { type: "json" };
 import type { JobWithCompany } from "@/features/jobs/types";
 
 const id = z
@@ -244,7 +245,66 @@ export function initialState(): State {
     stage: "submitted",
     events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
   });
-  return stateSchema.parse(state);
+  const prepared = includePreparedCandidate(stateSchema.parse(state));
+  if (prepared.issue) throw new Error(prepared.issue);
+  return prepared.state;
+}
+export function includePreparedCandidate(state: State): { state: State; issue: string } {
+  const person = state.people.find((item) => item.id === caseForge.candidate.id);
+  const application = state.applications.find((item) => item.id === caseForge.applicationId);
+  if (
+    person?.role === "candidate" &&
+    application?.candidateId === person.id &&
+    application.jobId === caseForge.jobId &&
+    application.companyId === caseForge.companyId
+  )
+    return { state, issue: "" };
+  const job = state.jobs.find((item) => item.id === caseForge.jobId);
+  if (
+    person ||
+    application ||
+    !job ||
+    job.companyId !== caseForge.companyId ||
+    state.applications.some(
+      (item) => item.candidateId === caseForge.candidate.id && item.jobId === caseForge.jobId,
+    )
+  )
+    return {
+      state,
+      issue:
+        "Nie można automatycznie dodać Natalii do tego scenariusza. Istniejące dane pozostają bez zmian; sprawdź ofertę i identyfikatory lub zaimportuj właściwy scenariusz.",
+    };
+  const candidate = personSchema.parse(caseForge.candidate);
+  const prepared = stateSchema.safeParse({
+    ...state,
+    people: [...state.people, candidate],
+    applications: [
+      ...state.applications,
+      {
+        id: caseForge.applicationId,
+        candidateId: candidate.id,
+        jobId: job.id,
+        companyId: job.companyId,
+        jobTitle: job.title,
+        candidateName: candidate.name,
+        cv: candidate.cv,
+        answer: caseForge.answer,
+        sourceNotes: "",
+        generatedAnswer: "",
+        score: candidate.exampleScore,
+        summary: candidate.exampleSummary,
+        stage: "submitted",
+        events: [{ stage: "submitted", at: "2026-11-02T09:00:00.000Z", note: "" }],
+      },
+    ],
+  });
+  if (!prepared.success)
+    return {
+      state,
+      issue:
+        "Nie można automatycznie dodać Natalii, ponieważ scenariusz osiągnął limit danych. Istniejące dane pozostają bez zmian.",
+    };
+  return { state: prepared.data, issue: "" };
 }
 export function publishedJobs(state: State): JobWithCompany[] {
   return state.jobs

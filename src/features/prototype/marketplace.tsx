@@ -7,7 +7,6 @@ import { BackLink } from "@/components/back-link";
 import { ResponsivePanel } from "@/components/responsive-panel";
 import { SalaryFact } from "@/features/jobs/salary-fact";
 import { functionLabels } from "@/features/jobs/presentation";
-import peopleArt from "../../../docs/design-system/agent-kit/assets/people.png";
 import { CompanyLogo } from "@/features/jobs/company-logo";
 import { JobCard } from "@/features/jobs/job-card";
 import { JobFiltersForm } from "@/features/jobs/job-filters";
@@ -166,11 +165,6 @@ export function JobsPage() {
                 Znajdź rolę, w której zrobisz coś dobrego.
               </p>
             </div>
-            <img
-              className="pp-people-art"
-              src={peopleArt}
-              alt="Dwie osoby pracujące razem z laptopem"
-            />
           </div>
           <form
             key={`${filters.query ?? ""}:${filters.location ?? ""}`}
@@ -303,8 +297,13 @@ export function JobsPage() {
             ) : (
               <>
                 <div className="pp-job-list">
-                  {pagination.items.map((job) => (
-                    <JobCard key={job.id} job={job} saved={savedIds?.has(job.id)} />
+                  {pagination.items.map((job, index) => (
+                    <JobCard
+                      key={job.id}
+                      job={job}
+                      saved={savedIds?.has(job.id)}
+                      watermarkIndex={index}
+                    />
                   ))}
                 </div>
                 <JobPagination pagination={pagination} filters={filters} />
@@ -480,7 +479,6 @@ export function JobPage() {
                 Oferty tej firmy <ArrowRight />
               </Link>
             </div>
-            <img src={peopleArt} alt="" />
           </div>
         </section>
       </div>
@@ -493,8 +491,8 @@ export function JobPage() {
             </Link>
           </div>
           <div className="pp-job-list">
-            {related.map((x) => (
-              <JobCard key={x.id} job={x} />
+            {related.map((x, index) => (
+              <JobCard key={x.id} job={x} watermarkIndex={index} />
             ))}
           </div>
         </section>
@@ -553,8 +551,8 @@ export function CompanyPage() {
         <h2 className="text-2xl font-semibold">Otwarte role</h2>
         {jobs.length > 0 ? (
           <div className="mt-7 pp-job-list">
-            {jobs.map((job) => (
-              <JobCard key={job.id} job={job} />
+            {jobs.map((job, index) => (
+              <JobCard key={job.id} job={job} watermarkIndex={index} />
             ))}
           </div>
         ) : (

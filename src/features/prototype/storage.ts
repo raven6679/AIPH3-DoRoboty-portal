@@ -1,4 +1,4 @@
-import { initialState, stateSchema, type State } from "./model";
+import { includePreparedCandidate, initialState, stateSchema, type State } from "./model";
 export const STORAGE_KEY = "doroboty.prototype.v1";
 export const MAX_IMPORT_BYTES = 2_000_000;
 export interface StoragePort {
@@ -19,6 +19,22 @@ export function parseState(raw: string): State {
 export function serializeState(state: State) {
   return JSON.stringify(state, null, 2);
 }
+export function prepareScenario(state: State): { state: State; issue: string } {
+  const prepared = includePreparedCandidate(state);
+  if (
+    prepared.state !== state &&
+    new TextEncoder().encode(serializeState(prepared.state)).length > MAX_IMPORT_BYTES
+  )
+    return {
+      state,
+      issue:
+        "Nie można automatycznie dodać Natalii, ponieważ scenariusz przekroczyłby 2 MB. Istniejące dane pozostają bez zmian.",
+    };
+  return prepared;
+}
+export function prepareState(raw: string): { state: State; issue: string } {
+  return prepareScenario(parseState(raw));
+}
 export function readState(storage: StoragePort | null) {
   if (!storage)
     return {
@@ -27,15 +43,18 @@ export function readState(storage: StoragePort | null) {
         "Zapis w przeglądarce jest niedostępny. Zmiany zachowasz przez eksport w ustawieniach.",
       blocked: false,
       original: null,
+      raw: null,
     };
   let raw: string | null = null;
   try {
     raw = storage.getItem(STORAGE_KEY);
+    const prepared = raw ? prepareState(raw) : { state: initialState(), issue: "" };
     return {
-      state: raw ? parseState(raw) : initialState(),
-      issue: "",
+      state: prepared.state,
+      issue: prepared.issue,
       blocked: false,
       original: null,
+      raw,
     };
   } catch {
     return {
@@ -44,6 +63,7 @@ export function readState(storage: StoragePort | null) {
         "Nie udało się odczytać zapisu. Dotychczasowe dane nie zostaną nadpisane. Pobierz je w ustawieniach, a następnie zaimportuj poprawny plik lub zresetuj scenariusz.",
       blocked: true,
       original: raw,
+      raw,
     };
   }
 }

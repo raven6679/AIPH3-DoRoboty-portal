@@ -23,7 +23,9 @@ Karolina and Tomasz see their respective companies in the interface; this is rol
 
 ## Save, share and recover
 
-Changes survive reload in this browser. Settings can export a JSON file, import a scenario or reset to fixtures. Import/reset asks before replacing state. If a save is incompatible, download the original before resetting. Storage failure is shown explicitly; export before closing the tab. Use one editing tab at a time.
+Changes survive reload in this browser when safe storage is available. Settings can export a JSON file, import a scenario or reset to fixtures. Import/reset asks before replacing state. If a save is incompatible, download the original before resetting. Storage failure is shown explicitly; export before closing the tab. Use one editing tab at a time.
+
+If another tab saves first, this tab does not overwrite that save. Export the rejected edit from Settings before reloading. The exported file contains this tab's older scenario plus its edit, not an automatic merge; compare and transfer the changes deliberately before importing anything. Import or reset from a stale tab is rejected. Browsers without Web Locks keep changes in memory only, so export before closing.
 
 A URL shares the interface, not your local changes. To transfer a scenario, share the exported file and import it in the other browser. Exports include all personas, applications and notes; never enter real personal data.
 

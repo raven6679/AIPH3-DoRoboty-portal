@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { initialState, transition, stateSchema, type State } from "./model";
+import caseForge from "./data/case-forge.json" with { type: "json" };
 const time = "2026-11-03T10:00:00.000Z";
 function as(state: State, id: string) {
   return transition(state, { type: "select_person", id });
@@ -21,6 +22,20 @@ function submitted() {
   );
 }
 describe("coherent browser scenario", () => {
+  it("includes both prepared candidates in the initial scenario", () => {
+    const state = initialState();
+    expect(state.people.find((person) => person.id === caseForge.candidate.id)).toMatchObject(
+      caseForge.candidate,
+    );
+    expect(state.applications).toHaveLength(2);
+    expect(state.applications[1]).toMatchObject({
+      id: caseForge.applicationId,
+      candidateId: caseForge.candidate.id,
+      jobId: state.applications[0].jobId,
+      answer: caseForge.answer,
+      cv: caseForge.candidate.cv,
+    });
+  });
   it("requires approval and prevents duplicate applications", () => {
     const s = as(initialState(), "candidate-anna");
     const input = {
@@ -33,7 +48,7 @@ describe("coherent browser scenario", () => {
     };
     expect(() => transition(s, input, time)).toThrow("Zatwierdź");
     expect(() => transition(submitted(), { ...input, consent: true }, time)).toThrow("już wysłana");
-    expect(s.applications).toHaveLength(1);
+    expect(s.applications).toHaveLength(2);
   });
   it("preserves approved sources while profile and notes evolve", () => {
     const s = submitted();

@@ -10,7 +10,7 @@ A participant can start with Node.js 24 and npm, extend the prototype and test a
 
 ## Behavior
 
-- Preserve Polish product UI, Build / Apply / Lead taxonomy, local assets and shared Base UI controls. New and changed UI follows the accepted Poster People [design system](docs/design-system/README.md); adapt its visual roles within the requested scope while preserving the product contract. Installing the reference does not itself convert current application styling.
+- Preserve Polish product UI, Build / Apply / Lead taxonomy, local assets and shared Base UI controls. New and changed UI follows the active [Chinese-inspired design system](docs/design-system/CHINESE-INSPIRED.md), using variant 03 while preserving the product contract.
 - Use prepared personas instead of real accounts. Candidate and employer views share one browser-local scenario.
 - Provide reset, validated import/export and recovery guidance.
 - Retain jobs, filters/list/map, companies, profiles, sample CVs, saved jobs, application drafts/submission and recruiting decisions.
@@ -27,7 +27,7 @@ A shareable static build contains no secrets and provides no confidentiality bet
 
 Participants investigate user needs, choose a solution, change the prototype and test it with a real person. The historical case distinguishes completed applications and text-based proxy scores from recruiting outcomes. Synthetic evidence does not establish product effectiveness.
 
-Canonical original Polish materials in docs/source are historical instructor references, not setup instructions or participant package content.
+The Polish source materials in docs/source are not setup instructions and may be omitted from the participant package.
 
 ## Success
 
